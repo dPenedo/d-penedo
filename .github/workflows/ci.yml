@@ -21,7 +21,8 @@ jobs:
       - name: install node
         uses: actions/setup-node@v3
         with:
-          node-version: 18
+          # playwright (dependencia de remark-mermaidjs) exige Node >= 20
+          node-version: 20
 
       - name: install pnpm
         uses: pnpm/action-setup@v2
@@ -44,6 +45,10 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install
+
+        # mermaid se renderiza a SVG en build con un Chromium sin ventana
+      - name: Install Chromium for mermaid
+        run: pnpm exec playwright install --with-deps chromium
 
         # use astro check for issues
       - name: Run check

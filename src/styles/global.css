@@ -56,3 +56,24 @@ body.full-width-layout {
 
 }
 
+
+/* Mermaid
+ * Los SVG se generan en build (remark-mermaidjs), así que no pueden seguir al
+ * toggle claro/oscuro. En vez de repintarlos por CSS —cada tipo de diagrama
+ * trae sus propios rellenos claros: .classLabel .box, .entityBox, .state-note,
+ * .task-type-N…— se generan con el tema oscuro de mermaid y se presentan como
+ * tarjeta, igual que los bloques de código (github-dark, --ec-frm-edBg).
+ */
+svg[id^="mermaid"] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border-radius: 6px;
+  background: #24292e;
+}
+
+/* Nada de font-family aquí: mermaid mide cada caja en build con su propia
+ * fuente y hornea las coordenadas en el SVG. Cambiar la fuente por CSS
+ * después desborda el texto fuera de la caja ya calculada (se corta). */
