@@ -1,6 +1,6 @@
 # dpenedo.com
 
-Personal website and blog of Daniel Penedo Lázaro — built with [Astro](https://astro.build), Tailwind CSS, and TypeScript. Deployed on Netlify.
+Personal website and blog of Daniel Penedo Lázaro — built with [Astro](https://astro.build), Tailwind CSS, and TypeScript. Deployed on Cloudflare Pages.
 
 ## About
 
@@ -20,7 +20,7 @@ Native in Spanish and Basque (Euskera). Professional working proficiency in Engl
 - [Astro](https://astro.build) — static site generator
 - [Tailwind CSS](https://tailwindcss.com) — styling
 - [TypeScript](https://www.typescriptlang.org) — type safety
-- Deployed on [Netlify](https://netlify.com)
+- Deployed on [Cloudflare Pages](https://pages.cloudflare.com)
 
 ## Local development
 

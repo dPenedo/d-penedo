@@ -1,8 +1,0 @@
-[build]
-  # mermaid se renderiza a SVG en build con un Chromium sin ventana (playwright),
-  # que no viene en la imagen de Netlify y hay que bajar en cada build.
-  command = 'pnpm exec playwright install chromium && pnpm build'
-
-[build.environment]
-  # playwright exige Node >= 20
-  NODE_VERSION = "20"
