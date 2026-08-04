@@ -2,7 +2,7 @@
 title: "I Automated Checking for Driver's License Appointments"
 description: "How I used Claude Code to reverse-engineer a legacy ASP.NET government site and get notified the moment an appointment slot opens."
 publishDate: "2026-07-30"
-tags: ["python", "automation", "linux"]
+tags: ["python", "automation", "linux", "ai", "scraping"]
 ---
 
 I need an appointment to renew my driver's license. The municipal booking site here in Mar del Plata, Argentina, where I live, is one of those old ASP.NET WebForms apps, the kind that feels frozen in 2011, and every time I opened it I got the same banner:
