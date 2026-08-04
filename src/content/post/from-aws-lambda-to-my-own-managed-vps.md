@@ -19,7 +19,7 @@ I didn't move because Lambda was technically wrong for the job, and I didn't do 
 
 That decision was easy because I wasn't starting from zero. Picking the VPS provider itself took me a while, comparing options before settling on [Netcup](https://www.netcup.com/), a German hosting provider. I'd already been building my own environment there, documented in a separate `server-docs` repo, for personal projects, dotfiles, and experiments. Moving the scraper there felt less like a new infrastructure project and more like bringing one more tenant into a house I was already maintaining.
 
-The migration itself wasn't hard at all. The scraping code moved over, the cron schedule moved with it, and instead of writing to S3, results now sync out via Google Drive (rsync) as a lightweight, good enough backup and access layer.
+The migration itself wasn't hard at all. The scraping code moved over, the cron schedule moved with it, and instead of writing to S3, results now sync out to Google Drive with `rclone` as a lightweight, good enough backup and access layer.
 
 That last part mattered more than I expected. The researchers using this data aren't developers. They don't want an AWS console or S3 credentials, they want a folder of CSVs they can open. Syncing to Google Drive turned "ask me to pull the files" into "they're already in your Drive," a small technical change with a bigger effect on how usable the data actually is for the people it's for. AWS probably has a smoother answer for non-technical access than handing someone raw S3 bucket permissions. I just never needed to find it, because Drive was already the tool my collaborators knew.
 
@@ -27,7 +27,24 @@ That last part mattered more than I expected. The researchers using this data ar
 
 ### It became the home for more than one project
 
-Once the VPS was running my scraper reliably, it stopped being "the machine for one project" and became the place I run things in general. A Telegram bot demo and a handful of other scripts live there now too. Owning the box lowered the barrier for the next automation idea. There was nowhere else that idea would have gone.
+Once the VPS was running my scraper reliably, it stopped being "the machine for one project" and became the place I run things in general.
+
+The clearest sign of that is the second scraper sitting next to the first, with nothing to do with it. Where the OSPO one collects Argentine headlines from a plain crontab and syncs CSVs out to Drive, this one covers Basque and Spanish outlets, fires from a systemd timer twice a day, and writes into a Postgres container instead of flat files. Same box, completely different shape. Two Telegram bots run there too, and what started as a single Grafana turned into Grafana plus Loki plus Promtail.
+
+That last part is the piece that ties everything else together, and it's the one I'd have had the hardest time justifying on Lambda. These four projects don't log the same way at all. The two scrapers write to files, the two bots go through journald as systemd services. Promtail collects both, parses timestamps and log levels out of the raw lines, and tags everything with the project it came from, so by the time it lands in Loki I can query across all of them with the same labels. Four things that agree on nothing, readable in one place.
+
+```mermaid
+flowchart LR
+    accTitle: Log collection across the four VPS projects
+    accDescr: Both scrapers write to log files and both bots write to journald. Promtail collects from both sources and ships everything to Loki, which Grafana queries.
+    S1["news_scraper<br/>cron, CSVs to Drive"] -.->|log files| P["Promtail"]
+    S2["basque_media<br/>systemd timer, Postgres"] -.->|log files| P
+    B1["citybike-bot"] -.->|journald| P
+    B2["lilita bot"] -.->|journald| P
+    P --> LK[("Loki")] --> G["Grafana"]
+```
+
+None of that was planned. Owning the box lowered the barrier for the next automation idea, and then for the one after that. There was nowhere else those ideas would have gone.
 
 ### The terminal got a lot more comfortable
 
@@ -51,6 +68,14 @@ One keybinding and I'm inside a live `mosh` session on the server with `server-d
 I want to be fair to Lambda here. Not having to think about the environment at all is a real advantage, and for teams shipping fast or without ops capacity, it's often the right trade-off. It just wasn't what I was optimizing for. I was already comfortable owning a Linux box, and honestly, part of the migration turned into pure procrastination getting Neovim properly configured against Debian's packaged versions of everything. Time that had nothing to do with the scraper and everything to do with enjoying the environment I'd just taken over.
 
 That comfort wasn't a coincidence. I'd [used Debian as my daily desktop OS for about a year](/posts/my-experience-after-a-year-using-debian-for-web-development) before this, so none of it was new. I already knew I'd need to compile a couple of tools from source instead of grabbing them from a repo, and I already had the habit, learned via PEP 668, of not touching global `pip install`. Putting Debian on the VPS wasn't a new experiment, just familiar ground.
+
+### The tests CI can't run for me
+
+Most of the suite runs in GitHub Actions on every push, and I want to be clear that this has nothing to do with the migration. It worked exactly the same when the scraper was a Lambda. Where you deploy and where you run unit tests are separate questions, and I'd be taking credit for GitHub's work if I said otherwise.
+
+The interesting part is the tests CI deliberately doesn't run. The integration ones make real requests to all nine news sites and check they still respond and still parse the way the scrapers expect. They're marked `integration` and excluded from CI on purpose, because a GitHub runner hitting Argentine news sites from a datacenter somewhere else tells me very little about whether my scraper works. I'd get flaky failures, rate limits, and the occasional block, none of which reproduce the conditions the scraper actually runs in.
+
+That's the case where owning the box genuinely changes something. The machine the cron job runs on is a machine I can SSH into and run the suite on directly, over the same network path, from the same IP, in the same environment. I'll be honest that I haven't turned this into a scheduled job yet, it's still something I run by hand when a site changes its markup and things start coming back empty. But it's an option that only exists because there's a persistent machine to run it on, and it's the thing I'd reach for first when a scraper starts returning nothing.
 
 ### Watching it run without opening the AWS console
 
