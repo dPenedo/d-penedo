@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import GithubIcon from "@/components/icons/GithubIcon.astro";
+import LinkIcon from "@/components/icons/LinkIcon.astro";
 const {
 	img,
 	title,
@@ -34,7 +36,7 @@ const {
 						<a href={repoLink} target="_blank" rel="noopener noreferrer" class="mt-2">
 							<span class="cactus-link">
 								<span class="me-2">
-									<i class="fa-brands fa-github" />
+									<GithubIcon />
 								</span>{" "}
 								Repository Link
 							</span>
@@ -48,7 +50,7 @@ const {
 					<p>
 						<a href={webLink1} target="_blank" rel="noopener noreferrer" class="mt-2">
 							<span class="cactus-link">
-								<i class="fa-solid fa-link" /> {webLinkTitle1}
+								<LinkIcon /> {webLinkTitle1}
 							</span>
 						</a>
 					</p>
@@ -61,14 +63,14 @@ const {
 						<p>
 							<a href={webLink1} target="_blank" rel="noopener noreferrer" class="mt-2">
 								<span class="cactus-link">
-									<i class="fa-solid fa-link" /> {webLinkTitle1}
+									<LinkIcon /> {webLinkTitle1}
 								</span>
 							</a>
 						</p>
 						<p>
 							<a href={webLink2} target="_blank" rel="noopener noreferrer" class="mt-2">
 								<span class="cactus-link">
-									<i class="fa-solid fa-link" /> {webLinkTitle2}
+									<LinkIcon /> {webLinkTitle2}
 								</span>
 							</a>
 						</p>
