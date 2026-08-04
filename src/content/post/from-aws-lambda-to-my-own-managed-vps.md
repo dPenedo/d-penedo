@@ -2,7 +2,7 @@
 title: "From AWS Lambda to My Own Managed VPS"
 description: "Why I migrated a production scraper from AWS Lambda and S3 to a self-managed VPS, and how that decision changed the way I develop, monitor, and automate."
 publishDate: "2026-07-28"
-tags: ["devops", "linux", "python"]
+tags: ["devops", "linux", "python", "scraping"]
 ---
 
 I maintain a Python scraper that collects daily front-page headlines and metadata from Argentine news outlets, supporting sociological research at [OSPO (Observatorio de Medios, Facultad de Humanidades, UNMDP)](https://humanidades.mdp.edu.ar/secretarias-subsecretarias/secretaria-de-transferencia-vinculacion-internacional-e-innovacion/observatorios/ospo/). That data feeds monthly analysis of the city's headlines, plus occasional deep dives into specific topics, and we're now enriching it with AI, tagging each headline with the actors, topics, and locations involved. It didn't start on a server I own, it started on **AWS Lambda + S3**. A few months ago I moved it to a **self-managed VPS**, and the reasons behind that move ended up more interesting than the move itself.
@@ -45,6 +45,8 @@ flowchart LR
 ```
 
 None of that was planned. Owning the box lowered the barrier for the next automation idea, and then for the one after that. There was nowhere else those ideas would have gone.
+
+Not everything ends up there, though. Shortly after writing this I put together [a watcher for a government appointment site](/posts/i-automated-checking-for-drivers-license-appointments) and deliberately kept it on my laptop instead, because where the request comes from mattered more than having it run 24/7.
 
 ### The terminal got a lot more comfortable
 
