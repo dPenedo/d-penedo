@@ -25,7 +25,10 @@ export type SiteMeta = {
 	lang?: string;
 	description?: string;
 	ogImage?: string | undefined;
+	/** updatedDate ?? publishDate: la fecha "vigente" del artículo */
 	articleDate?: string | undefined;
+	/** Fecha de publicación original, para separar datePublished de dateModified en JSON-LD */
+	publishDate?: string | undefined;
 };
 
 /** Webmentions */

@@ -13,14 +13,27 @@ interface Props {
 }
 
 const {
-	meta: { articleDate, lang = siteConfig.lang, description = siteConfig.description, ogImage, title },
+	meta: {
+		articleDate,
+		lang = siteConfig.lang,
+		description = siteConfig.description,
+		ogImage,
+		publishDate,
+		title,
+	},
 	fullWidth = false, // ← Valor por defecto
 } = Astro.props;
 ---
 
 <html lang={lang}>
 	<head>
-		<BaseHead articleDate={articleDate} description={description} ogImage={ogImage} title={title} />
+		<BaseHead
+			articleDate={articleDate}
+			description={description}
+			ogImage={ogImage}
+			publishDate={publishDate}
+			title={title}
+		/>
 	</head>
 	<body
 		class:list={[
