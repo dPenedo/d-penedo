@@ -33,7 +33,7 @@ The ones I know that work perfectly well today:
 
 [mini.files](https://github.com/echasnovski/mini.files) is excellent, extremely fast to operate, I recommend it to everyone. Everything [echasnovski](https://github.com/echasnovski) builds is interesting. He always approaches things from his own angle, and his ideas are easy to steal for your own config. mini.files was never my main file manager for long, but several ideas I now rely on in oil came straight from it. Moving around and previewing files with it is incredibly quick.
 
-If you want to use it long term, though, you'll need to script it a bit. I missed things like a toggle for hidden files or a proper preview setup. None of that is configurable out of the box.
+If you want to use it long term, though, you'll need to script it a bit. I missed things like a toggle for hidden files or for the preview setup. None of that is configurable out of the box.
 
 ## oil.nvim, my choice for constant use
 
