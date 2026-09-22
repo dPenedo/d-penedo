@@ -2,7 +2,18 @@
 import PageLayout from "@/layouts/Base.astro";
 ---
 
-<PageLayout meta={{ title: "Sociómetro vasco", lang: "es-ES" }} fullWidth={true}>
+<PageLayout
+	meta={{
+		title: "Sociómetro vasco",
+		lang: "es-ES",
+		alternates: [
+			{ hreflang: "es", href: "/data/es/sociometro-vasco" },
+			{ hreflang: "eu", href: "/data/eus/sociometro-vasco" },
+			{ hreflang: "x-default", href: "/data/es/sociometro-vasco" },
+		],
+	}}
+	fullWidth={true}
+>
 	<section class="flex flex-col">
 		<div class="mb-4 flex justify-end gap-2">
 			<!-- idioma activo -->

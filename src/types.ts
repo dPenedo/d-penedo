@@ -29,6 +29,8 @@ export type SiteMeta = {
 	articleDate?: string | undefined;
 	/** Fecha de publicación original, para separar datePublished de dateModified en JSON-LD */
 	publishDate?: string | undefined;
+	/** Variantes de idioma de esta misma página, para <link rel="alternate" hreflang> */
+	alternates?: Array<{ hreflang: string; href: string }> | undefined;
 };
 
 /** Webmentions */

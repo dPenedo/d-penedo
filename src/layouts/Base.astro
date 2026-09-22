@@ -14,6 +14,7 @@ interface Props {
 
 const {
 	meta: {
+		alternates,
 		articleDate,
 		lang = siteConfig.lang,
 		description = siteConfig.description,
@@ -28,6 +29,7 @@ const {
 <html lang={lang}>
 	<head>
 		<BaseHead
+			alternates={alternates}
 			articleDate={articleDate}
 			description={description}
 			ogImage={ogImage}

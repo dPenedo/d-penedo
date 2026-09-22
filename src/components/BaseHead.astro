@@ -8,7 +8,7 @@ import "../styles/fonts.css";
 
 type Props = SiteMeta;
 
-const { articleDate, description, ogImage, publishDate, title } = Astro.props;
+const { alternates, articleDate, description, ogImage, publishDate, title } = Astro.props;
 
 const titleSeparator = "•";
 const siteTitle = `${title} ${titleSeparator} ${siteConfig.title}`;
@@ -58,6 +58,13 @@ const structuredDataJSON = JSON.stringify(structuredData).replace(/</g, "\\u003c
 <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
 <link href="/manifest.webmanifest" rel="manifest" />
 <link href={canonicalURL} rel="canonical" />
+
+{/* Variantes de idioma (hreflang) */}
+{
+	alternates?.map(({ hreflang, href }) => (
+		<link href={new URL(href, Astro.site)} hreflang={hreflang} rel="alternate" />
+	))
+}
 
 {/* Primary Meta Tags */}
 <meta content={siteTitle} name="title" />
