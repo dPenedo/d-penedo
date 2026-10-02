@@ -66,6 +66,10 @@ Ordenado por impacto por hora invertida:
 - [ ] Pedir 1-2 **testimonios** de clientes reales (alimentan `/servicios`).
 - [ ] Añadir **CV descargable** (PDF, versión EN y ES). No trae visitas: convierte las
       que hay (recruiters que necesitan un PDF que reenviar).
+      *(Preparado el 2 oct 2026 en la rama `viaje/web`: enlaces en la home y en about-me a
+      `/cv/daniel-penedo-lazaro-cv-en.pdf` y `-es.pdf` (nombres en `src/site.config.ts`), que
+      solo se pintan si el PDF está en `public/cv/`. Falta copiar el PDF desde
+      `~/repos/empleo/cv/` y hacer la versión ES.)*
 
 ## Fase 2 — Contenidos con nicho (continuo, 1-2 posts/mes)
 
