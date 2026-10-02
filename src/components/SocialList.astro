@@ -1,5 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
+import { getAvailableCvs } from "@/utils";
+
+const cvs = getAvailableCvs();
 
 /**
 	Uses https://www.astroicon.dev/getting-started/
@@ -80,3 +83,20 @@ const contactLinks: {
 		}
 	</ul>
 </div>
+{
+	cvs.length > 0 && (
+		<div class="flex flex-wrap items-end gap-x-2 pt-2">
+			<p class="my-auto">Download my CV:</p>
+			<ul class="flex flex-1 items-center gap-x-3 sm:flex-initial">
+				{cvs.map(({ label, lang, path }) => (
+					<li class="flex">
+						<a class="cactus-link inline-flex items-center gap-x-1 p-1" href={path} hreflang={lang} download>
+							<Icon aria-hidden="true" class="h-5 w-5" focusable="false" name="mdi:file-download" />
+							{label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	)
+}

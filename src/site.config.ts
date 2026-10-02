@@ -27,6 +27,14 @@ export const siteConfig: SiteConfig = {
   },
 };
 
+// CV descargable (home y about-me). El PDF sale de ~/repos/empleo/cv/ y se copia a public/cv/ con
+// este nombre, commiteado (Cloudflare Pages construye desde git). Mientras un archivo no exista, su
+// enlace no se pinta: ver src/utils/cv.ts.
+export const cvFiles: Array<{ label: string; lang: string; path: string }> = [
+  { label: "English", lang: "en", path: "/cv/daniel-penedo-lazaro-cv-en.pdf" },
+  { label: "Español", lang: "es", path: "/cv/daniel-penedo-lazaro-cv-es.pdf" },
+];
+
 // Used to generate links in both the Header & Footer.
 export const menuLinks: Array<{ title: string; path: string }> = [
   {
