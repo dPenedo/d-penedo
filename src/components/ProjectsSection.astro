@@ -26,12 +26,17 @@ import Project from "./Project.astro";
 				A <b class="text-quote">Python</b>-based web scraper that collects headlines, URLs, and metadata from
 				<b class="text-quote">11 Argentine news outlets</b>: local Mar del Plata media and national sources
 				(Clarín, La Nación, Página 12, Infobae, Perfil, TN). Developed for the <b class="text-quote">OSPO media observatory</b>
-				at the Universidad Nacional de Mar del Plata. Runs daily on a <b class="text-quote">VPS</b> and stores results in CSV files.
+				at the Universidad Nacional de Mar del Plata. Runs daily on a <b class="text-quote">VPS</b> and stores results in
+				<b class="text-quote">PostgreSQL</b>, with CSV export.
+			</p>
+			<p>
+				Headlines are embedded with <b class="text-quote">fastembed</b> for semantic clustering, and an experimental
+				<b class="text-quote">spaCy</b> NER step extracts the people and organisations they mention.
 			</p>
 			<p>
 				Built with <b class="text-quote">BeautifulSoup</b> and <b class="text-quote">Requests</b>, object-oriented modular
 				architecture, a <b class="text-quote">Cloudflare Worker proxy</b> to bypass IP blocks,
-				<b class="text-quote">Docker</b> for deployment, and tests via <b class="text-quote">pytest</b>.
+				<b class="text-quote">Docker</b> for deployment, and tests via <b class="text-quote">pytest</b> in CI.
 			</p>
 		</Project>
 
