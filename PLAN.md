@@ -41,6 +41,8 @@
 > apuesta SEO (si cae tráfico de búsqueda local, es regalo). El resto de la web se
 > queda en inglés para la audiencia técnica/empleo; no hace falta `/es/` ni `hreflang`
 > para una sola página.
+>
+> Revisado el 5 oct 2026: con la vuelta a Navarra (marzo 2027) el mercado pasa a ser también el local, que contrata y busca en español. Todo lo que no son posts está ya en ES bajo `/es/` (portada, sobre mí, archivo), con `hreflang` y selector de idioma; los posts no se traducen (cada uno va en el idioma en que se escribió).
 
 Ordenado por impacto por hora invertida:
 
@@ -213,8 +215,8 @@ Ideas priorizadas, derivadas de proyectos existentes:
       resto `11 Jun 2025`). *(Hecho 16/7/2026: todos a ISO `YYYY-MM-DD` + `timeZone:
       "UTC"` en `site.config.ts` para evitar el desfase de un día al formatear en
       UTC-3.)*
-- [ ] Si se añaden páginas en español: definir estructura de URLs (`/es/...`) y
-      configurar `hreflang`.
+- [x] Si se añaden páginas en español: definir estructura de URLs (`/es/...`) y
+      configurar `hreflang`. *(Hecho 5/10/2026: pares de páginas en `src/i18n.ts`; de ahí salen los `hreflang` y el selector. `/servicios` se queda en su URL.)*
 - [x] **Racionalizar las páginas de tags**: hay 28 tags para solo 9 posts y muchos
       tienen un único post (`fedora`, `java`, `rofi`, `mooc`…), lo que genera páginas
       casi vacías que diluyen el sitio de cara a Google. Opciones: consolidar tags en

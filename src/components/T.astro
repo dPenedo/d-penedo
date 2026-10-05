@@ -1,0 +1,11 @@
+---
+// Pinta el slot del idioma de la página: <T><Fragment slot="es">…</Fragment><Fragment slot="en">…</Fragment></T>.
+// Los bloques de prosa van así y no en {es ? (…) : (…)} porque dentro de una expresión
+// prettier formatea como JSX y parte las líneas entre un enlace y la coma que lo sigue,
+// lo que Astro pinta como un espacio de más.
+import { getLang } from "@/i18n";
+
+const lang = getLang(Astro.url);
+---
+
+{lang === "es" ? <slot name="es" /> : <slot name="en" />}

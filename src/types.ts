@@ -23,7 +23,7 @@ export type PaginationLink = {
 export type SiteMeta = {
 	title: string;
 	lang?: string;
-	description?: string;
+	description?: string | undefined;
 	ogImage?: string | undefined;
 	/** updatedDate ?? publishDate: la fecha "vigente" del artículo */
 	articleDate?: string | undefined;

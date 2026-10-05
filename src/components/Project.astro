@@ -2,14 +2,17 @@
 import { Image } from "astro:assets";
 import GithubIcon from "@/components/icons/GithubIcon.astro";
 import LinkIcon from "@/components/icons/LinkIcon.astro";
+import { getLang, ui } from "@/i18n";
+
+const t = ui[getLang(Astro.url)];
 const {
 	img,
 	title,
 	repoLink,
 	webLink1,
 	webLink2,
-	webLinkTitle1 = "Website Link",
-	webLinkTitle2 = "Website Link",
+	webLinkTitle1 = t.webLink,
+	webLinkTitle2 = t.webLink,
 } = Astro.props;
 ---
 
@@ -43,7 +46,7 @@ const {
 								<span class="me-2">
 									<GithubIcon />
 								</span>{" "}
-								Repository Link
+								{t.repoLink}
 							</span>
 						</a>
 					</p>

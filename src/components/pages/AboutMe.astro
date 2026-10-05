@@ -1,0 +1,121 @@
+---
+import danielImg from "@/assets/daniel.jpg";
+import { Image } from "astro:assets";
+import T from "@/components/T.astro";
+import { getLang } from "@/i18n";
+import { getAvailableCvs } from "../../utils/cv";
+
+const es = getLang(Astro.url) === "es";
+const cvs = getAvailableCvs();
+---
+
+<div class="space-y-6">
+	<h1 class="title">{es ? "Sobre mí" : "About Me"}</h1>
+	<p>
+		{
+			es
+				? "Hola, soy Daniel, desarrollador web y de datos."
+				: "Hi, I’m Daniel, a web & data developer from the Basque Country."
+		}
+	</p>
+	<div
+		class="md:h-42 md:w-42 relative mx-auto flex h-36 w-36 justify-center overflow-hidden rounded-full lg:h-48 lg:w-48"
+	>
+		<Image
+			alt={es ? "Foto de Daniel Penedo Lázaro" : "Image of Daniel Penedo Lázaro"}
+			fetchpriority="high"
+			class="h-full w-full object-cover"
+			loading="eager"
+			src={danielImg}
+		/>
+	</div>
+	<!-- TODO(Daniel): ¿enlazar kairos.com.ar y farodelamemoria.org? -->
+	<T>
+		<Fragment slot="es">
+			<p>
+				Desde el verano de 2026 trabajo como freelance, haciendo webs para negocios (Kairós, Albert
+				Martin y, ahora mismo, la nueva web del Faro de la Memoria) y pipelines de datos en
+				<b>Python</b>. Mantengo el scraper que recoge los titulares de portada de los medios
+				argentinos para OSPO, el observatorio de medios de la Universidad Nacional de Mar del Plata,
+				y su equivalente vasco, que también alimenta <b>Kiosko</b>, un bot de noticias que responde
+				en castellano o en euskera.
+			</p>
+			<p>
+				Busco puestos de <b>Python</b>, en remoto o en Euskadi y Navarra. Antes de ser freelance
+				trabajé en <a class="cactus-link" href="https://polyfen.ai">Polyfen</a>, en la parte de
+				comercio electrónico de una plataforma de fidelización internacional con sede en Estados
+				Unidos: mantenía en producción sus integraciones con <b>WooCommerce</b> y <b>Shopify</b> y desarrollé
+				una interfaz nueva con <b>React</b> y <b>GraphQL</b>. Me apasionan <b>Linux</b> y el software
+				libre. En el <a class="cactus-link" href="/posts">blog</a> comparto scripts, herramientas y notas
+				de desarrollo web.
+			</p>
+			<p>Hablo español y euskera como lenguas maternas, e inglés y catalán a nivel profesional.</p>
+			<p>
+				Fuera de la programación, estudié Psicología y Literatura Comparada en la Universitat
+				Autònoma de Barcelona y soy profesor de música titulado por el Instituto del Profesorado de
+				Arte de Mar del Plata. Me gustan la lectura, la música y perderme de vez en cuando en algún
+				tema.
+			</p>
+			<p>
+				Puedes escribirme por <a class="cactus-link" href="mailto:danielpenedolazaro@gmail.com"
+					>email</a
+				>, ver mi <a class="cactus-link" href="https://github.com/dpenedo">GitHub</a>, mi <a
+					class="cactus-link"
+					href="https://www.linkedin.com/in/daniel-penedo-lazaro/?locale=es_ES">LinkedIn</a
+				> o mi <a class="cactus-link" href="https://x.com/d_Penedo_">Twitter</a>.
+			</p>
+		</Fragment>
+		<Fragment slot="en">
+			<p>
+				Since summer 2026 I’ve been working as a freelancer, building websites for businesses
+				(Kairós, Albert Martin and, right now, the new site for the Faro de la Memoria) and <b
+					>Python</b
+				> data pipelines. I maintain the scraper that collects front-page headlines from Argentine media
+				for OSPO, the media observatory of the Universidad Nacional de Mar del Plata, and its Basque
+				counterpart, which also feeds <b>Kiosko</b>, a news bot that answers in Spanish or Basque.
+			</p>
+			<p>
+				I’m looking for <b>Python</b> roles, remote or in the Basque Country and Navarre. Before going
+				freelance I worked at <a class="cactus-link" href="https://polyfen.ai">Polyfen</a> on the e-commerce
+				side of an international, US-based loyalty platform: I kept its <b>WooCommerce</b>
+				and <b>Shopify</b> integrations running in production and built a new UI with <b>React</b> and
+				<b>GraphQL</b>. I’m passionate about <b>Linux</b> and open source. On the <a
+					class="cactus-link"
+					href="/posts">blog section</a
+				>, I share scripts, tools, and web development notes.
+			</p>
+			<p>
+				I’m a native speaker of Spanish and Basque, with professional working proficiency in English
+				and Catalan.
+			</p>
+			<p>
+				Outside of coding, I have a degree in Psychology and Comparative Literature from the
+				Universitat Autònoma de Barcelona and I’m a graduated music teacher from the Instituto del
+				Profesorado de Arte in Mar del Plata. I love reading, music, and the occasional rabbit hole.
+			</p>
+			<p>
+				Feel free to contact me by <a class="cactus-link" href="mailto:danielpenedolazaro@gmail.com"
+					>email</a
+				>, check my <a class="cactus-link" href="https://github.com/dpenedo">GitHub</a>, <a
+					class="cactus-link"
+					href="https://www.linkedin.com/in/daniel-penedo-lazaro/?locale=en_US">LinkedIn</a
+				>, or my <a class="cactus-link" href="https://x.com/d_Penedo_">Twitter</a>!
+			</p>
+		</Fragment>
+	</T>
+	{
+		cvs.length > 0 && (
+			<p>
+				{es ? "También puedes descargar mi CV:" : "You can also download my CV:"}{" "}
+				{cvs.map(({ label, lang, path }, i) => (
+					<>
+						{i > 0 && " · "}
+						<a class="cactus-link" href={path} hreflang={lang} download>
+							{label}
+						</a>
+					</>
+				))}
+			</p>
+		)
+	}
+</div>

@@ -1,6 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
 import { getAvailableCvs } from "../utils/cv";
+import { getLang, ui } from "@/i18n";
+
+const t = ui[getLang(Astro.url)];
 
 const cvs = getAvailableCvs();
 
@@ -22,7 +25,7 @@ const socialLinks: {
 	},
 	{
 		friendlyName: "Linkedin",
-		link: "https://www.linkedin.com/in/daniel-penedo-lazaro/?locale=en_US",
+		link: t.linkedin,
 		name: "mdi:linkedin",
 	},
 	{
@@ -36,16 +39,16 @@ const contactLinks: {
 	link: string;
 	name: string;
 }[] = [
-    {
+	{
 		friendlyName: "eMail",
 		link: "mailto:danielpenedolazaro@gmail.com",
 		name: "mdi:email",
-    }
-  ]
+	},
+];
 ---
 
 <div class="flex flex-wrap items-end gap-x-2 py-2">
-	<p class="my-auto">Find me on:</p>
+	<p class="my-auto">{t.findMe}</p>
 	<ul class="flex flex-1 items-center gap-x-2 sm:flex-initial">
 		{
 			socialLinks.map(({ friendlyName, isWebmention, link, name }) => (
@@ -65,16 +68,12 @@ const contactLinks: {
 	</ul>
 </div>
 <div class="flex flex-wrap items-end gap-x-2 pt-2">
-	<p class="my-auto">Or Contact Me:</p>
+	<p class="my-auto">{t.contactMe}</p>
 	<ul class="flex flex-1 items-center gap-x-2 sm:flex-initial">
 		{
 			contactLinks.map(({ friendlyName, link, name }) => (
 				<li class="flex">
-					<a
-						class="inline-block p-1 sm:hover:text-link"
-						href={link}
-						target="_blank"
-					>
+					<a class="inline-block p-1 sm:hover:text-link" href={link} target="_blank">
 						<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name={name} />
 						<span class="sr-only">{friendlyName}</span>
 					</a>
@@ -86,11 +85,16 @@ const contactLinks: {
 {
 	cvs.length > 0 && (
 		<div class="flex flex-wrap items-end gap-x-2 pt-2">
-			<p class="my-auto">Download my CV:</p>
+			<p class="my-auto">{t.downloadCv}</p>
 			<ul class="flex flex-1 items-center gap-x-3 sm:flex-initial">
 				{cvs.map(({ label, lang, path }) => (
 					<li class="flex">
-						<a class="cactus-link inline-flex items-center gap-x-1 p-1" href={path} hreflang={lang} download>
+						<a
+							class="cactus-link inline-flex items-center gap-x-1 p-1"
+							href={path}
+							hreflang={lang}
+							download
+						>
 							<Icon aria-hidden="true" class="h-5 w-5" focusable="false" name="mdi:file-download" />
 							{label}
 						</a>

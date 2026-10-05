@@ -1,0 +1,156 @@
+---
+import { Image } from "astro:assets";
+import SocialList from "@/components/SocialList.astro";
+import PostPreview from "@/components/blog/PostPreview.astro";
+import { getAllPosts, sortMDByDate } from "@/data/post";
+import danielImage from "@/assets/daniel.jpg";
+import ProjectsSection from "@/components/ProjectsSection.astro";
+import T from "@/components/T.astro";
+import { getLang } from "@/i18n";
+
+const MAX_POSTS = 10;
+const allPosts = await getAllPosts();
+const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS);
+const es = getLang(Astro.url) === "es";
+const and = es ? "y" : "and";
+---
+
+<section class="flex flex-col">
+	<div
+		class="md:h-42 md:w-42 relative mx-auto h-36 w-36 overflow-hidden rounded-full lg:h-48 lg:w-48"
+	>
+		<Image
+			src={danielImage}
+			alt={es ? "Foto de Daniel Penedo" : "picture of Daniel Penedo"}
+			class="h-full w-full rounded-full object-cover"
+		/>
+	</div>
+	<h1 class="title my-6">
+		{es ? "Hola, soy" : "Hi, I'm"}
+		<span class="text-3xl text-accent">Daniel Penedo Lázaro</span> 👋
+	</h1>
+</section>
+<!-- TODO(Daniel): mencionar y enlazar farodelamemoria.org cuando se entregue (10 dic 2026) -->
+<T>
+	<Fragment slot="es">
+		<p class="mb-4">
+			Soy <b class="text-quote">desarrollador web y de datos</b>. Construyo y mantengo sistemas web
+			en producción, desde integraciones de comercio electrónico hasta pipelines de datos.
+		</p>
+		<p class="mb-4">
+			Mi último trabajo fue en <a class="cactus-link" href="https://polyfen.ai">Polyfen</a>, en las
+			integraciones de comercio electrónico de una plataforma de fidelización internacional con sede
+			en Estados Unidos. Ahora trabajo como <b class="text-quote">freelance</b> y estoy abierto a puestos
+			de <b class="text-quote">Python</b>, en remoto o en Euskadi y Navarra.
+		</p>
+		<p class="mb-4">
+			En la parte de datos, mantengo el pipeline en <b class="text-quote">Python</b> que recoge los titulares
+			de portada de medios argentinos para el observatorio de medios (OSPO) de la Universidad Nacional
+			de Mar del Plata, y un scraper hermano para medios vascos y españoles. Me gusta automatizar, escribir
+			código limpio y moverme por todo el stack.
+		</p>
+		<p class="mb-4">
+			Hablo <b class="text-quote">español y euskera</b> como lenguas maternas, e inglés y catalán a nivel
+			profesional.
+		</p>
+	</Fragment>
+	<Fragment slot="en">
+		<p class="mb-4">
+			I’m a Basque <b class="text-quote">web & data developer</b>. I build and maintain production
+			web systems, from e-commerce integrations to data pipelines.
+		</p>
+		<p class="mb-4">
+			Most recently I worked at <a class="cactus-link" href="https://polyfen.ai">Polyfen</a> on the e-commerce
+			integrations of an international, US-based loyalty platform. Now I work as a
+			<b class="text-quote">freelancer</b> and I’m open to <b class="text-quote">Python</b> roles, remote
+			or in the Basque Country and Navarre.
+		</p>
+		<p class="mb-4">
+			On the data side, I maintain the <b class="text-quote">Python</b> pipeline that collects front-page
+			headlines from Argentine news outlets for the media observatory (OSPO) of the Universidad Nacional
+			de Mar del Plata, and a sister scraper for Basque and Spanish media. I enjoy automating things,
+			writing clean code, and working close to the whole stack.
+		</p>
+		<p class="mb-4">
+			I’m a native speaker of <b class="text-quote">Spanish and Basque</b>, with professional
+			working proficiency in English and Catalan.
+		</p>
+	</Fragment>
+</T>
+<SocialList />
+
+<!-- ========== Technologies  ========== -->
+<section class="mt-16">
+	<h2 class="title mb-4 text-2xl">
+		<span class="text-accent">#</span>
+		{es ? "Tecnologías" : "Technologies"}
+	</h2>
+
+	<p class="my-1 gap-2">
+		<span class="text-accent">##</span><b> {es ? "Lenguajes" : "Programming Languages"}: </b>
+		<b class="text-quote">Python</b>, <b class="text-quote">TypeScript</b>,
+		<b class="text-quote">PHP</b>, <b class="text-quote">SQL</b>
+		{and}
+		<b class="text-quote">Bash</b>.
+	</p>
+
+	<p class="my-1 gap-2">
+		<span class="text-accent">##</span><b> Back End: </b>
+		<b class="text-quote">GraphQL</b>
+		{es ? "y APIs REST." : "and REST APIs."}
+	</p>
+
+	<p class="my-1 gap-2">
+		<span class="text-accent">##</span><b> Front End: </b>
+		<b class="text-quote">React</b>, <b class="text-quote">Next.js</b>, <b class="text-quote"
+			>Astro</b
+		>, <b class="text-quote">Tailwind</b>,
+		<b class="text-quote">SASS</b>
+		{and}
+		<b class="text-quote">Storybook</b>.
+	</p>
+
+	<p class="my-1 gap-2">
+		<span class="text-accent">##</span><b>
+			{es ? "Datos y automatización" : "Data & Automation"}:
+		</b>
+		<b class="text-quote">Pandas</b>,
+		<b class="text-quote">Plotly</b>, <b class="text-quote">Streamlit</b>,
+		<b class="text-quote">BeautifulSoup</b>
+		{and}
+		<b class="text-quote">Requests</b>.
+	</p>
+
+	<p class="my-1 gap-2">
+		<span class="text-accent">##</span><b> DevOps: </b>
+		<b class="text-quote">Linux</b>, <b class="text-quote">Git</b>,
+		<b class="text-quote">Docker</b>
+		{and} CI/CD{es ? "." : " pipelines."}
+	</p>
+
+	<p class="my-1 gap-2">
+		<span class="text-accent">##</span><b> {es ? "Diseño" : "Design Tools"}: </b>
+		Figma, Gimp {and} Inkscape.
+	</p>
+</section>
+<!-- ========== Technologies   ========== -->
+
+<ProjectsSection />
+
+<!-- ========== Posts  ========== -->
+<section aria-label={es ? "Lista de posts del blog" : "Blog post list"} class="mt-16">
+	<h2 class="title mb-4 text-2xl">
+		<span class="text-accent"># </span>
+		{es ? "Blog" : "Blog Posts"}
+	</h2>
+	<ul class="space-y-4">
+		{
+			allPostsByDate.map((p) => (
+				<li class="flex flex-col gap-x-2 sm:flex-row">
+					<PostPreview post={p} />
+				</li>
+			))
+		}
+	</ul>
+</section>
+<!-- ========== Posts   ========== -->

@@ -35,22 +35,6 @@ export const cvFiles: Array<{ label: string; lang: string; path: string }> = [
   { label: "Español", lang: "es", path: "/cv/daniel-penedo-lazaro-cv-es.pdf" },
 ];
 
-// Used to generate links in both the Header & Footer.
-export const menuLinks: Array<{ title: string; path: string }> = [
-  {
-    title: "Home",
-    path: "/",
-  },
-  {
-    title: "About Me",
-    path: "/about-me/",
-  },
-  {
-    title: "Blog",
-    path: "/posts/",
-  },
-];
-
 // https://expressive-code.com/reference/configuration/
 export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
   // One dark, one light theme => https://expressive-code.com/guides/themes/#available-themes
